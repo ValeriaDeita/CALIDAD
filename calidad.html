@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taquería "Don Memo" — Sistema de Gestión</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cafe: #6B2D0F;
+    --cafe-dark: #4A1E09;
+    --naranja: #D85A30;
+    --naranja-light: #F0997B;
+    --amarillo: #EF9F27;
+    --verde: #1D9E75;
+    --rojo: #E24B4A;
+    --bg: #F5F5F0;
+    --white: #FFFFFF;
+    --gray-light: #F0EEE8;
+    --gray-mid: #D3D1C7;
+    --gray-dark: #5F5E5A;
+    --text: #2C2C2A;
+    --text-muted: #888780;
+  }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  header { background: var(--cafe-dark); color: white; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo-area { display: flex; align-items: center; gap: 12px; }
+  .logo-icon { width: 40px; height: 40px; background: var(--naranja); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .logo-title { font-size: 1.15rem; font-weight: 700; }
+  .logo-sub { font-size: 0.72rem; color: var(--naranja-light); margin-top: 2px; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .proyecto-badge { font-size: 0.7rem; font-weight: 700; color: var(--amarillo); letter-spacing: 0.06em; }
+  .status-dot { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 12px; font-size: 0.8rem; }
+  .dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; }
+
+  /* TABS */
+  nav { background: white; border-bottom: 1px solid var(--gray-mid); padding: 0 2rem; display: flex; gap: 0; }
+  .tab { padding: 14px 20px; font-size: 0.88rem; cursor: pointer; border: none; background: none; color: var(--gray-dark); border-bottom: 3px solid transparent; display: flex; align-items: center; gap: 7px; transition: color 0.15s; white-space: nowrap; }
+  .tab:hover { color: var(--cafe); }
+  .tab.active { color: var(--naranja); border-bottom-color: var(--naranja); font-weight: 600; }
+  .tab-badge { background: var(--rojo); color: white; font-size: 0.68rem; font-weight: 700; border-radius: 10px; padding: 1px 6px; min-width: 18px; text-align: center; }
+
+  /* PANELS */
+  .panel { display: none; padding: 2rem; max-width: 1400px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* CARDS */
+  .card { background: white; border-radius: 12px; border: 1px solid var(--gray-mid); padding: 1.5rem; }
+  .card-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 0.35rem; }
+  .card-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+  /* TOMAR PEDIDO */
+  .pedido-layout { display: grid; grid-template-columns: 1fr 420px; gap: 1.5rem; align-items: start; }
+  .menu-section-title { font-size: 0.75rem; font-weight: 700; color: var(--naranja); letter-spacing: 0.08em; margin: 1.2rem 0 0.7rem; }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 0.3rem; }
+  .menu-item { border: 1px solid var(--gray-mid); border-radius: 8px; padding: 11px 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; transition: all 0.12s; background: white; }
+  .menu-item:hover { border-color: var(--naranja); background: #FFF8F5; }
+  .menu-item:active { transform: scale(0.98); }
+  .price-badge { background: #FFF3CD; color: #9A6200; font-size: 0.8rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+
+  /* ORDEN */
+  .orden-card { background: white; border-radius: 12px; border: 1px solid var(--gray-mid); padding: 1.5rem; position: sticky; top: 1rem; }
+  .orden-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+  .mesa-entrega-btn { font-size: 0.8rem; border: 1px solid var(--gray-mid); border-radius: 6px; padding: 4px 10px; background: none; cursor: pointer; color: var(--gray-dark); }
+  .form-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 5px; display: block; }
+  .form-input { width: 100%; border: 1px solid var(--gray-mid); border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; outline: none; transition: border-color 0.15s; margin-bottom: 12px; }
+  .form-input:focus { border-color: var(--naranja); }
+  .form-select { width: 100%; border: 1px solid var(--gray-mid); border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; background: white; margin-bottom: 12px; cursor: pointer; }
+  .tipo-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+  .tipo-btn { padding: 8px; border: 1px solid var(--gray-mid); border-radius: 8px; font-size: 0.82rem; cursor: pointer; background: none; transition: all 0.12s; }
+  .tipo-btn.active { background: var(--cafe-dark); color: white; border-color: var(--cafe-dark); }
+  .resumen-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 10px; }
+  .resumen-empty { font-size: 0.82rem; color: var(--text-muted); font-style: italic; text-align: center; padding: 20px 0; }
+  .resumen-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--gray-light); font-size: 0.88rem; }
+  .resumen-item-qty { color: var(--naranja); font-weight: 600; margin-right: 6px; }
+  .btn-remove { background: none; border: none; color: var(--rojo); cursor: pointer; font-size: 1rem; padding: 0 4px; }
+  .total-row { display: flex; justify-content: space-between; padding: 12px 0 0; font-weight: 700; font-size: 1rem; }
+  .btn-confirmar { width: 100%; background: var(--naranja); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 12px; transition: background 0.15s; }
+  .btn-confirmar:hover { background: var(--cafe); }
+  .btn-confirmar:disabled { background: var(--gray-mid); cursor: not-allowed; }
+
+  /* COCINA */
+  .cocina-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+  .stat-card { background: white; border: 1px solid var(--gray-mid); border-radius: 10px; padding: 1rem 1.2rem; }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; }
+  .stat-value { font-size: 1.6rem; font-weight: 700; }
+  .stat-value.critico { color: var(--rojo); }
+  .pedidos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .pedido-card { background: white; border-radius: 10px; border: 2px solid var(--gray-mid); padding: 1.2rem; }
+  .pedido-card.en-prep { border-color: var(--naranja); }
+  .pedido-card.listo { border-color: var(--verde); opacity: 0.7; }
+  .pedido-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .pedido-id { font-weight: 700; font-size: 0.95rem; margin-right: 8px; }
+  .tag { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+  .tag-comedor { background: #E6F1FB; color: #185FA5; }
+  .tag-llevar { background: #EAF3DE; color: #3B6D11; }
+  .tag-domicilio { background: #FAEEDA; color: #854F0B; }
+  .pedido-cliente { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+  .timer { font-size: 0.9rem; font-weight: 600; color: var(--gray-dark); display: flex; align-items: center; gap: 4px; }
+  .timer.urgente { color: var(--rojo); }
+  .pedido-items { margin: 10px 0; }
+  .item-row { display: flex; gap: 8px; font-size: 0.88rem; padding: 3px 0; }
+  .item-qty { color: var(--naranja); font-weight: 700; min-width: 24px; }
+  .nota-box { background: #FFFBEC; border-radius: 6px; padding: 7px 10px; font-size: 0.8rem; color: #9A6200; margin: 8px 0; }
+  .pedido-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .btn-iniciar { grid-column: 1/-1; background: var(--amarillo); color: var(--cafe-dark); border: none; border-radius: 8px; padding: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+  .btn-listo { background: var(--verde); color: white; border: none; border-radius: 8px; padding: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+  .btn-regresar { background: none; border: 1px solid var(--gray-mid); border-radius: 8px; padding: 10px; font-size: 0.88rem; cursor: pointer; color: var(--gray-dark); }
+  .historial-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .historial-table th { text-align: left; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; color: var(--text-muted); padding: 8px 12px; border-bottom: 1px solid var(--gray-mid); }
+  .historial-table td { padding: 10px 12px; border-bottom: 1px solid var(--gray-light); }
+  .badge-entregado { background: #E1F5EE; color: #0F6E56; font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 10px; }
+
+  /* TQM */
+  .tqm-layout { display: grid; grid-template-columns: 400px 1fr; gap: 1.5rem; align-items: start; }
+  .falla-form { display: flex; flex-direction: column; gap: 10px; }
+  .btn-guardar { background: var(--rojo); color: white; border: none; border-radius: 8px; padding: 11px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+  .pareto-bar-row { margin-bottom: 14px; }
+  .pareto-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
+  .pareto-bar-bg { background: var(--gray-light); border-radius: 4px; height: 22px; overflow: hidden; }
+  .pareto-bar { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+  .iso-badge { background: #FFF3CD; color: #9A6200; font-size: 0.75rem; font-weight: 600; padding: 5px 12px; border-radius: 6px; }
+  .analisis-box { background: #F0EEE8; border-radius: 8px; padding: 12px 14px; font-size: 0.82rem; margin: 1rem 0; color: var(--text); line-height: 1.6; }
+  .nc-list { display: flex; flex-direction: column; gap: 10px; }
+  .nc-item { border: 1px solid var(--gray-mid); border-radius: 8px; padding: 12px 14px; }
+  .nc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .nc-tipo { font-size: 0.82rem; font-weight: 600; }
+  .nc-tiempo { font-size: 0.75rem; color: var(--text-muted); }
+  .nc-detalle { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; }
+  .badge-sol { background: #E1F5EE; color: #0F6E56; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+  .badge-pend { background: #FCEBEB; color: #A32D2D; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+
+  /* MONTE CARLO */
+  .mc-layout { display: grid; grid-template-columns: 380px 1fr; gap: 1.5rem; align-items: start; }
+  .param-group { margin-bottom: 1.2rem; }
+  .param-label { font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; display: block; }
+  .param-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 3px; }
+  .param-input { width: 100%; border: 1px solid var(--gray-mid); border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; outline: none; }
+  .param-select { width: 100%; border: 1px solid var(--gray-mid); border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; background: white; cursor: pointer; }
+  .btn-simular { width: 100%; background: var(--cafe-dark); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 4px; transition: background 0.15s; }
+  .btn-simular:hover { background: var(--naranja); }
+  .mc-empty { text-align: center; color: var(--text-muted); font-size: 0.88rem; font-style: italic; padding: 3rem 2rem; line-height: 1.8; }
+  .metricas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+  .metrica-card { background: var(--gray-light); border-radius: 10px; padding: 1rem; }
+  .metrica-card.warn { background: #FFF3CD; }
+  .metrica-card.bad { background: #FCEBEB; }
+  .metrica-card.good { background: #E1F5EE; }
+  .metrica-label { font-size: 0.73rem; color: var(--text-muted); margin-bottom: 4px; }
+  .metrica-val { font-size: 1.4rem; font-weight: 700; }
+  .metrica-val.bad { color: var(--rojo); }
+  .metrica-val.good { color: var(--verde); }
+  .mc-interpretacion { background: #E6F1FB; border-radius: 8px; padding: 12px 14px; font-size: 0.82rem; color: #0C447C; margin-bottom: 1.2rem; line-height: 1.6; }
+  .chart-container { position: relative; height: 260px; }
+
+  /* FOOTER */
+  footer { background: var(--cafe-dark); color: rgba(255,255,255,0.6); text-align: center; padding: 14px; font-size: 0.72rem; margin-top: 3rem; line-height: 1.7; }
+
+  @media (max-width: 900px) {
+    .pedido-layout, .tqm-layout, .mc-layout { grid-template-columns: 1fr; }
+    nav { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-icon">☕</div>
+    <div>
+      <div class="logo-title">Taquería "Don Memo"</div>
+      <div class="logo-sub">Calidad &amp; Confiabilidad de Sistemas | UNAM FES Acatlán</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="proyecto-badge">PROYECTO FINAL MAC 2026</span>
+    <div class="status-dot"><div class="dot"></div> Conectado</div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" onclick="cambiarTab('pedido')">+ Tomar Pedido</button>
+  <button class="tab" onclick="cambiarTab('cocina')" id="tab-cocina">⏱ Monitor de Cocina <span class="tab-badge" id="badge-cocina">0</span></button>
+  <button class="tab" onclick="cambiarTab('tqm')">📊 Control de Calidad (TQM)</button>
+  <button class="tab" onclick="cambiarTab('mc')">✦ Simulador Monte Carlo (MAC)</button>
+</nav>
+
+<!-- ===================== PANEL: TOMAR PEDIDO ===================== -->
+<div class="panel active" id="panel-pedido">
+  <div class="pedido-layout">
+    <div class="card">
+      <div class="card-title">☕ Menú Tradicional de Don Memo</div>
+      <div class="card-sub">Presiona sobre cualquier platillo para agregarlo al pedido activo del cliente actual.</div>
+
+      <div class="menu-section-title">TACOS DE CANASTA ($12 C/U)</div>
+      <div class="menu-grid">
+        <button class="menu-item" onclick="agregarItem('Taco de Papa',12)"><span>Taco de Papa</span><span class="price-badge">$12</span></button>
+        <button class="menu-item" onclick="agregarItem('Taco de Chicharrón',12)"><span>Taco de Chicharrón</span><span class="price-badge">$12</span></button>
+        <button class="menu-item" onclick="agregarItem('Taco de Frijol',12)"><span>Taco de Frijol</span><span class="price-badge">$12</span></button>
+        <button class="menu-item" onclick="agregarItem('Taco de Adobo',12)"><span>Taco de Adobo</span><span class="price-badge">$12</span></button>
+      </div>
+
+      <div class="menu-section-title">TACOS DE GUISADOS ($20 C/U)</div>
+      <div class="menu-grid">
+        <button class="menu-item" onclick="agregarItem('Taco de Tinga de Pollo',20)"><span>Taco de Tinga de Pollo</span><span class="price-badge">$20</span></button>
+        <button class="menu-item" onclick="agregarItem('Taco de Mole Verde con Cerdo',20)"><span>Taco de Mole Verde con Cerdo</span><span class="price-badge">$20</span></button>
+        <button class="menu-item" onclick="agregarItem('Taco de Rajas con Crema',20)"><span>Taco de Rajas con Crema</span><span class="price-badge">$20</span></button>
+        <button class="menu-item" onclick="agregarItem('Taco de Chicharrón en Salsa Verde',20)"><span>Taco de Chicharrón en Salsa Verde</span><span class="price-badge">$20</span></button>
+      </div>
+
+      <div class="menu-section-title">QUESADILLAS</div>
+      <div class="menu-grid">
+        <button class="menu-item" onclick="agregarItem('Quesadilla Sencilla',25)"><span>Quesadilla Sencilla</span><span class="price-badge">$25</span></button>
+        <button class="menu-item" onclick="agregarItem('Quesadilla con Guisado',35)"><span>Quesadilla con Guisado</span><span class="price-badge">$35</span></button>
+      </div>
+
+      <div class="menu-section-title">BEBIDAS Y ADICIONALES</div>
+      <div class="menu-grid">
+        <button class="menu-item" onclick="agregarItem('Refresco 355ml',20)"><span>Refresco 355ml</span><span class="price-badge">$20</span></button>
+        <button class="menu-item" onclick="agregarItem('Agua de Sabor Grande',25)"><span>Agua de Sabor Grande</span><span class="price-badge">$25</span></button>
+        <button class="menu-item" onclick="agregarItem('Orden de Barbacoa (Fin de Semana)',90)"><span>Orden de Barbacoa</span><span class="price-badge">$90</span></button>
+        <button class="menu-item" onclick="agregarItem('Consomé de Barbacoa',30)"><span>Consomé de Barbacoa</span><span class="price-badge">$30</span></button>
+      </div>
+    </div>
+
+    <div class="orden-card">
+      <div class="orden-header">
+        <div class="card-title" style="margin-bottom:0">📦 Orden Nueva</div>
+        <button class="mesa-entrega-btn">Mesa / Entrega</button>
+      </div>
+
+      <label class="form-label">NOMBRE DEL CLIENTE</label>
+      <input class="form-input" id="cliente-nombre" placeholder="Ej. Sr. Carlos, Sra. Paty, Mesa 5...">
+
+      <div class="tipo-btns">
+        <button class="tipo-btn active" id="btn-comedor" onclick="setTipo('Comedor')">Comedor</button>
+        <button class="tipo-btn" id="btn-llevar" onclick="setTipo('Llevar')">Llevar</button>
+        <button class="tipo-btn" id="btn-domicilio" onclick="setTipo('Domicilio')">Domicilio</button>
+      </div>
+
+      <div id="mesa-selector">
+        <label class="form-label">NÚMERO DE MESA</label>
+        <select class="form-select" id="mesa-sel">
+          <option>Mesa 1</option><option>Mesa 2</option><option>Mesa 3</option>
+          <option>Mesa 4</option><option>Mesa 5</option><option>Barra</option>
+        </select>
+      </div>
+
+      <div class="resumen-title">RESUMEN DE ALIMENTOS</div>
+      <div id="resumen-items"><div class="resumen-empty">No hay productos seleccionados.<br>Agrega insumos del menú de la izquierda.</div></div>
+
+      <label class="form-label" style="margin-top:10px">NOTAS ESPECIALES</label>
+      <textarea class="form-input" id="notas-pedido" rows="2" placeholder="Ej. Sin cebolla, salsa verde aparte..." style="resize:vertical"></textarea>
+
+      <div class="total-row">
+        <span>Monto Total Estimado:</span>
+        <span id="total-display">$0 MXN</span>
+      </div>
+      <button class="btn-confirmar" id="btn-confirmar" onclick="confirmarPedido()" disabled>Confirmar y Enviar a Cocina</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PANEL: COCINA ===================== -->
+<div class="panel" id="panel-cocina">
+  <div class="card" style="margin-bottom:1.5rem">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div class="card-title">⏱ Tablero de Producción (Cocina Activa)</div>
+        <div class="card-sub">Muestra los pedidos en espera y en preparación. Mide el tiempo para reducir retrasos.</div>
+      </div>
+      <div style="display:flex;gap:12px">
+        <div class="stat-card" style="text-align:center;min-width:100px">
+          <div class="stat-label">En Fila</div>
+          <div class="stat-value" id="stat-en-fila">0</div>
+        </div>
+        <div class="stat-card" style="text-align:center;min-width:160px">
+          <div class="stat-label">Tiempo de Espera Crítico</div>
+          <div class="stat-value critico" id="stat-tiempo-critico">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pedidos-grid" id="pedidos-grid"><p style="color:var(--text-muted);font-style:italic;font-size:0.9rem">No hay pedidos activos. Los nuevos pedidos aparecerán aquí.</p></div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:1rem">📋 Historial de Turno Actual (Últimos Entregados)</div>
+    <table class="historial-table">
+      <thead><tr><th>ID</th><th>Cliente</th><th>Tipo/Mesa</th><th>Tiempo de Producción</th><th>Importe</th><th>Estado</th></tr></thead>
+      <tbody id="historial-body">
+        <tr><td>#98</td><td>Carlos R.</td><td>Comedor • Mesa 1</td><td>6.5 min</td><td>$85</td><td><span class="badge-entregado">Entregado ✓</span></td></tr>
+        <tr><td>#99</td><td>Don Memo (Personal)</td><td>Comedor • Mesa 2</td><td>4.2 min</td><td>$60</td><td><span class="badge-entregado">Entregado ✓</span></td></tr>
+        <tr><td>#100</td><td>Diana P.</td><td>Domicilio</td><td>11.8 min</td><td>$115</td><td><span class="badge-entregado">Entregado ✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== PANEL: TQM ===================== -->
+<div class="panel" id="panel-tqm">
+  <div class="card" style="margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div class="card-title">📊 Sistema de Gestión de Calidad (TQM)</div>
+      <div class="card-sub" style="margin-bottom:0">Mide las desviaciones en el servicio en tiempo real. Esta información proviene directamente de la recolección de su hoja de verificación.</div>
+    </div>
+    <span class="iso-badge">Principio ISO 9001: <strong>Mejora Continua basada en Evidencia</strong></span>
+  </div>
+  <div class="tqm-layout">
+    <div class="card">
+      <div style="font-size:0.9rem;font-weight:700;margin-bottom:1rem">REPORTAR FALLA EN TURNO</div>
+      <div class="falla-form">
+        <div>
+          <label class="form-label">TIPO DE INCIDENCIA (DESVIACIÓN)</label>
+          <select class="form-select" id="tipo-falla">
+            <option>Pedido incorrecto</option>
+            <option>Tiempo excesivo</option>
+            <option>Ingrediente agotado</option>
+            <option>Cobro erróneo</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">DETALLE DEL ERROR</label>
+          <textarea class="form-input" id="detalle-falla" rows="4" placeholder="Ej. El cliente se quejó de que faltaron limones o se le cobró refresco de más..." style="resize:vertical"></textarea>
+        </div>
+        <button class="btn-guardar" onclick="guardarFalla()">Guardar Falla y Actualizar Pareto</button>
+        <p style="font-size:0.75rem;color:var(--text-muted);line-height:1.5">Al registrar incidentes, la base de datos se retroalimenta. El Diagrama de Pareto dinámico actualizará sus porcentajes acumulados.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:1.5rem">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:1rem">MÉTRICAS DEL TURNO Y REGLA 80/20</div>
+        <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.07em;color:var(--text-muted);margin-bottom:14px">PARETO DE DEFECTOS (FRECUENCIA ACUMULADA)</div>
+        <div id="pareto-bars"></div>
+        <div class="analisis-box" id="analisis-box"></div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.9rem;font-weight:700;margin-bottom:1rem">Registro Completo de No Conformidades</div>
+        <div class="nc-list" id="nc-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PANEL: MONTE CARLO ===================== -->
+<div class="panel" id="panel-mc">
+  <div class="card" style="margin-bottom:1.5rem">
+    <div class="card-title">✦ Módulo Matemático: Simulación Estocástica de Colas (Monte Carlo)</div>
+    <div class="card-sub" style="margin-bottom:0">Como estudiantes de <strong>Matemáticas Aplicadas y Computación</strong>, este módulo integra la teoría de colas M/M/s en su proyecto de confiabilidad de sistemas.</div>
+  </div>
+  <div class="mc-layout">
+    <div class="card">
+      <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.07em;color:var(--naranja);margin-bottom:1.2rem">PARÁMETROS DEL PROCESO DE POISSON</div>
+      <div class="param-group">
+        <label class="param-label">Tasa de Arribo Clientes (λ):</label>
+        <input class="param-input" type="number" id="lambda" value="1.5" step="0.1" min="0.1">
+        <div class="param-sub">Clientes por minuto (distribución de Poisson). Entrada al sistema.</div>
+      </div>
+      <div class="param-group">
+        <label class="param-label">Tasa de Servicio por Taquero (μ):</label>
+        <input class="param-input" type="number" id="mu" value="2" step="0.1" min="0.1">
+        <div class="param-sub">Clientes atendidos por minuto (distribución Exponencial).</div>
+      </div>
+      <div class="param-group">
+        <label class="param-label">Número de Taqueros Activos (s):</label>
+        <select class="param-select" id="s-taqueros">
+          <option value="1">1 Taquero (Solo Don Memo - Alta Fricción)</option>
+          <option value="2" selected>2 Taqueros (Don Memo + Luis - Recomendado)</option>
+          <option value="3">3 Taqueros (Estructura Óptima de Red de Servicios)</option>
+        </select>
+      </div>
+      <div class="param-group">
+        <label class="param-label">Duración de Turno Simulada (T):</label>
+        <select class="param-select" id="t-turno">
+          <option value="60">60 minutos (Hora Pico)</option>
+          <option value="180" selected>180 minutos (Turno Almuerzo)</option>
+          <option value="540">540 minutos (Operación Completa de 9 Horas)</option>
+        </select>
+      </div>
+      <button class="btn-simular" onclick="ejecutarSimulacion()">▶ Ejecutar Simulación Monte Carlo</button>
+    </div>
+    <div id="mc-resultados">
+      <div class="card">
+        <div class="mc-empty">Introduce los parámetros del sistema de la izquierda y haz clic en "Ejecutar Simulación".<br><br>El algoritmo simulará clientes que llegan de forma aleatoria siguiendo un proceso de Poisson para evaluar la capacidad de respuesta de la cocina.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Universidad Nacional Autónoma de México | FES Acatlán<br>
+  Licenciatura en Matemáticas Aplicadas y Computación | Calidad y Confiabilidad de Sistemas<br>
+  Profesor: Diego Alan Ramírez Yáñez • Alumnos: Cortés, De la Paz, Deita, Muñoz • Mayo 2026
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ========================== ESTADO GLOBAL ==========================
+let ordenActual = [];
+let tipoActual = 'Comedor';
+let pedidosQueue = [
+  {
+    id: 101, nombre: 'Cliente Frecuente - Juan', tipo: 'Comedor', mesa: 'Mesa 3', notas: 'Salsa verde aparte',
+    items: [{nombre:'Taco de Chicharrón',precio:12,qty:3},{nombre:'Taco de Papa',precio:12,qty:2},{nombre:'Agua de Sabor Grande',precio:25,qty:1}],
+    total: 85, estado: 'en-prep', inicio: Date.now() - 12*60*1000
+  },
+  {
+    id: 102, nombre: 'Sra. María (Para llevar)', tipo: 'Llevar', mesa: '', notas: 'Sin cebolla',
+    items: [{nombre:'Taco de Tinga de Pollo',precio:20,qty:4},{nombre:'Quesadilla Sencilla',precio:25,qty:2}],
+    total: 130, estado: 'pendiente', inicio: Date.now() - 6*60*1000
+  }
+];
+let pedidoCounter = 103;
+let fallas = [
+  {tipo:'Pedido incorrecto', detalle:'Se entregó adobo en vez de chicharrón', hora: new Date(), sol: true},
+  {tipo:'Tiempo excesivo', detalle:'Espera de 22 minutos en Mesa 4', hora: new Date(), sol: true},
+  {tipo:'Pedido incorrecto', detalle:'Quesadilla sin queso reportada por cliente', hora: new Date(), sol: true},
+  {tipo:'Ingrediente agotado', detalle:'Se acabó la masa a la 1:30 PM', hora: new Date(), sol: false},
+  {tipo:'Cobro erróneo', detalle:'Se cobró de más por refresco', hora: new Date(), sol: true},
+];
+let timersInterval = null;
+let mcChart = null;
+
+// ========================== TABS ==========================
+function cambiarTab(tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (tab === 'tqm') renderTQM();
+}
+
+// ========================== TOMAR PEDIDO ==========================
+function setTipo(tipo) {
+  tipoActual = tipo;
+  ['Comedor','Llevar','Domicilio'].forEach(t => {
+    document.getElementById('btn-' + t.toLowerCase()).classList.toggle('active', t === tipo);
+  });
+  document.getElementById('mesa-selector').style.display = tipo === 'Comedor' ? 'block' : 'none';
+}
+
+function agregarItem(nombre, precio) {
+  const existing = ordenActual.find(i => i.nombre === nombre);
+  if (existing) { existing.qty++; } else { ordenActual.push({nombre, precio, qty: 1}); }
+  renderOrden();
+}
+
+function quitarItem(idx) {
+  ordenActual[idx].qty--;
+  if (ordenActual[idx].qty <= 0) ordenActual.splice(idx, 1);
+  renderOrden();
+}
+
+function renderOrden() {
+  const container = document.getElementById('resumen-items');
+  const total = ordenActual.reduce((s, i) => s + i.precio * i.qty, 0);
+  document.getElementById('total-display').textContent = '$' + total + ' MXN';
+  document.getElementById('btn-confirmar').disabled = ordenActual.length === 0;
+  if (ordenActual.length === 0) {
+    container.innerHTML = '<div class="resumen-empty">No hay productos seleccionados.<br>Agrega insumos del menú de la izquierda.</div>';
+    return;
+  }
+  container.innerHTML = ordenActual.map((item, idx) =>
+    `<div class="resumen-item">
+      <span><span class="resumen-item-qty">${item.qty}x</span> ${item.nombre}</span>
+      <span style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:0.85rem;color:var(--text-muted)">$${item.precio * item.qty}</span>
+        <button class="btn-remove" onclick="quitarItem(${idx})" title="Quitar">✕</button>
+      </span>
+    </div>`
+  ).join('');
+}
+
+function confirmarPedido() {
+  const nombre = document.getElementById('cliente-nombre').value.trim() || 'Cliente sin nombre';
+  const mesa = tipoActual === 'Comedor' ? document.getElementById('mesa-sel').value : '';
+  const notas = document.getElementById('notas-pedido').value.trim();
+  const total = ordenActual.reduce((s,i) => s + i.precio * i.qty, 0);
+  const id = pedidoCounter++;
+
+  pedidosQueue.push({
+    id, nombre, tipo: tipoActual, mesa, notas,
+    items: [...ordenActual],
+    total,
+    estado: 'pendiente',
+    inicio: Date.now(),
+    tiempoPrep: null
+  });
+
+  // reset
+  ordenActual = [];
+  document.getElementById('cliente-nombre').value = '';
+  document.getElementById('notas-pedido').value = '';
+  renderOrden();
+  actualizarBadge();
+  renderCocina();
+
+  alert(`✅ Pedido #${id} enviado a cocina para ${nombre}`);
+}
+
+// ========================== COCINA ==========================
+function actualizarBadge() {
+  const pending = pedidosQueue.filter(p => p.estado !== 'listo').length;
+  document.getElementById('badge-cocina').textContent = pending;
+  document.getElementById('stat-en-fila').textContent = pending;
+}
+
+function renderCocina() {
+  const grid = document.getElementById('pedidos-grid');
+  const activos = pedidosQueue.filter(p => p.estado !== 'listo');
+  if (activos.length === 0) {
+    grid.innerHTML = '<p style="color:var(--text-muted);font-style:italic;font-size:0.9rem">No hay pedidos activos. Los nuevos pedidos aparecerán aquí.</p>';
+    document.getElementById('stat-tiempo-critico').textContent = '—';
+    return;
+  }
+
+  // tiempo crítico = el más antiguo pendiente
+  const masAntiguo = activos.reduce((a,b) => a.inicio < b.inicio ? a : b);
+  const secsAntiguo = Math.floor((Date.now() - masAntiguo.inicio) / 1000);
+  const mm = String(Math.floor(secsAntiguo / 60)).padStart(2,'0');
+  const ss = String(secsAntiguo % 60).padStart(2,'0');
+  const tiempoEl = document.getElementById('stat-tiempo-critico');
+  tiempoEl.textContent = mm + ':' + ss + ' min';
+  tiempoEl.className = 'stat-value critico';
+
+  grid.innerHTML = activos.map(p => {
+    const secs = Math.floor((Date.now() - p.inicio) / 1000);
+    const m = String(Math.floor(secs / 60)).padStart(2,'0');
+    const s = String(secs % 60).padStart(2,'0');
+    const urgente = secs > 600;
+    const tagClass = p.tipo === 'Comedor' ? 'tag-comedor' : p.tipo === 'Llevar' ? 'tag-llevar' : 'tag-domicilio';
+    const mesaText = p.mesa ? `<span class="tag" style="background:#F5F5F0;color:#5F5E5A">${p.mesa}</span>` : '';
+
+    const itemsHtml = p.items.map(i =>
+      `<div class="item-row"><span class="item-qty">${i.qty}x</span><span>${i.nombre}</span></div>`
+    ).join('');
+    const notaHtml = p.notas ? `<div class="nota-box">Nota: <span style="color:var(--cafe)">${p.notas}</span></div>` : '';
+
+    let btnsHtml = '';
+    if (p.estado === 'pendiente') {
+      btnsHtml = `<button class="btn-iniciar" onclick="cambiarEstado(${p.id},'en-prep')">▶ Iniciar Preparación</button>`;
+    } else {
+      btnsHtml = `<button class="btn-regresar" onclick="cambiarEstado(${p.id},'pendiente')">Regresar a Pendientes</button>
+                  <button class="btn-listo" onclick="cambiarEstado(${p.id},'listo')">✓ Marcar Listo</button>`;
+    }
+
+    return `<div class="pedido-card ${p.estado === 'en-prep' ? 'en-prep' : ''}">
+      <div class="pedido-header">
+        <div>
+          <span class="pedido-id">#${p.id}</span>
+          <span class="tag ${tagClass}">${p.tipo}</span> ${mesaText}
+          <div class="pedido-cliente">${p.nombre}</div>
+        </div>
+        <div class="timer ${urgente ? 'urgente' : ''}">⏱ ${m}:${ss}</div>
+      </div>
+      <div class="pedido-items">${itemsHtml}</div>
+      ${notaHtml}
+      <div class="pedido-actions">${btnsHtml}</div>
+    </div>`;
+  }).join('');
+}
+
+function cambiarEstado(id, estado) {
+  const p = pedidosQueue.find(x => x.id === id);
+  if (!p) return;
+  if (estado === 'listo') {
+    const mins = ((Date.now() - p.inicio) / 60000).toFixed(1);
+    p.tiempoPrep = mins;
+    p.estado = 'listo';
+    // agregar a historial
+    const tbody = document.getElementById('historial-body');
+    const row = document.createElement('tr');
+    row.innerHTML = `<td>#${p.id}</td><td>${p.nombre}</td><td>${p.tipo}${p.mesa ? ' • ' + p.mesa : ''}</td><td>${mins} min</td><td>$${p.total}</td><td><span class="badge-entregado">Entregado ✓</span></td>`;
+    tbody.insertBefore(row, tbody.firstChild);
+  } else {
+    p.estado = estado;
+  }
+  actualizarBadge();
+  renderCocina();
+}
+
+// Timer loop para la cocina
+setInterval(() => {
+  if (pedidosQueue.filter(p => p.estado !== 'listo').length > 0) {
+    renderCocina();
+    actualizarBadge();
+  }
+}, 1000);
+
+// ========================== TQM ==========================
+function renderTQM() {
+  // Contar por tipo
+  const conteo = {};
+  fallas.forEach(f => { conteo[f.tipo] = (conteo[f.tipo] || 0) + 1; });
+  const total = fallas.length;
+  const sorted = Object.entries(conteo).sort((a,b) => b[1]-a[1]);
+
+  // Pareto bars
+  let acumulado = 0;
+  const colors = ['#D85A30','#EF9F27','#BA7517','#888780','#5F5E5A'];
+  const barsHtml = sorted.map(([tipo, cnt], i) => {
+    const rel = total > 0 ? (cnt/total*100).toFixed(1) : 0;
+    acumulado += parseFloat(rel);
+    return `<div class="pareto-bar-row">
+      <div class="pareto-label">
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${colors[i]};margin-right:6px"></span>${tipo} (${cnt} veces)</span>
+        <span style="color:var(--text-muted)">Relativo: ${rel}% | Acumulado: <strong>${acumulado.toFixed(0)}%</strong></span>
+      </div>
+      <div class="pareto-bar-bg"><div class="pareto-bar" style="width:${rel}%;background:${colors[i]}"></div></div>
+    </div>`;
+  }).join('');
+  document.getElementById('pareto-bars').innerHTML = barsHtml;
+
+  // Análisis 80/20
+  let acum2 = 0;
+  const prioritarias = [];
+  for (const [tipo, cnt] of sorted) {
+    acum2 += cnt/total*100;
+    prioritarias.push(tipo);
+    if (acum2 >= 78) break;
+  }
+  const porcentaje = (acum2).toFixed(0);
+  document.getElementById('analisis-box').innerHTML =
+    `<strong>Análisis Operativo 80/20 (FES Acatlán MAC):</strong><br>
+    Las fallas prioritarias que constituyen el ${porcentaje}% de la insatisfacción en la Taquería Don Memo son: <strong>${prioritarias.join(' y ')}</strong>. 
+    La toma de pedidos digitalizada que están usando reduce drásticamente el error de transcripción.`;
+
+  // NC List
+  document.getElementById('nc-list').innerHTML = fallas.slice().reverse().map(f =>
+    `<div class="nc-item">
+      <div class="nc-header">
+        <span class="nc-tipo">${f.tipo}</span>
+        <span class="nc-tiempo">${f.hora.toLocaleTimeString()}</span>
+      </div>
+      <div class="nc-detalle">${f.detalle}</div>
+      <span class="${f.sol ? 'badge-sol' : 'badge-pend'}">${f.sol ? 'Solucionado ✓' : 'Pendiente ✗'}</span>
+    </div>`
+  ).join('');
+}
+
+function guardarFalla() {
+  const tipo = document.getElementById('tipo-falla').value;
+  const detalle = document.getElementById('detalle-falla').value.trim();
+  if (!detalle) { alert('Por favor escribe el detalle de la falla.'); return; }
+  fallas.push({tipo, detalle, hora: new Date(), sol: false});
+  document.getElementById('detalle-falla').value = '';
+  renderTQM();
+}
+
+// ========================== MONTE CARLO M/M/s ==========================
+function ejecutarSimulacion() {
+  const lambda = parseFloat(document.getElementById('lambda').value);
+  const mu = parseFloat(document.getElementById('mu').value);
+  const s = parseInt(document.getElementById('s-taqueros').value);
+  const T = parseInt(document.getElementById('t-turno').value);
+
+  if (isNaN(lambda) || isNaN(mu) || lambda <= 0 || mu <= 0) {
+    alert('Introduce valores válidos para λ y μ (mayores a 0).'); return;
+  }
+
+  const rho = lambda / (s * mu);
+
+  // Simulación de eventos
+  let t = 0, clientesAtendidos = 0, clientesEsperaron = 0;
+  let servidores = new Array(s).fill(0); // tiempo libre de cada servidor
+  let tiemposEspera = [];
+  let tiemposServicio = [];
+  let llegadasPorMinuto = new Array(Math.min(T, 60)).fill(0);
+  let queueSizes = [];
+
+  // Simular llegadas con Poisson
+  while (t < T) {
+    // tiempo al próximo cliente (exponencial con tasa lambda)
+    const dt = -Math.log(Math.random()) / lambda;
+    t += dt;
+    if (t >= T) break;
+
+    const minBucket = Math.floor(t);
+    if (minBucket < llegadasPorMinuto.length) llegadasPorMinuto[minBucket]++;
+
+    // encontrar servidor libre más próximo
+    const minServidor = Math.min(...servidores);
+    const espera = Math.max(0, minServidor - t);
+    if (espera > 0) clientesEsperaron++;
+    tiemposEspera.push(espera);
+
+    // tiempo de servicio exponencial
+    const tServ = -Math.log(Math.random()) / mu;
+    tiemposServicio.push(tServ);
+
+    const idxMinServidor = servidores.indexOf(minServidor);
+    servidores[idxMinServidor] = Math.max(t, minServidor) + tServ;
+    clientesAtendidos++;
+
+    const enCola = servidores.filter(st => st > t).length;
+    queueSizes.push(enCola);
+  }
+
+  const Wq = tiemposEspera.length > 0 ? tiemposEspera.reduce((a,b)=>a+b,0)/tiemposEspera.length : 0;
+  const W = Wq + (1/mu);
+  const Lq = lambda * Wq;
+  const L = lambda * W;
+  const probEspera = clientesEsperaron / Math.max(clientesAtendidos, 1) * 100;
+
+  // Calificación del sistema
+  let sistemaClass = 'good', sistemaTexto = '✓ Sistema estable';
+  if (rho >= 1) { sistemaClass = 'bad'; sistemaTexto = '✗ Sistema saturado (ρ ≥ 1)'; }
+  else if (rho > 0.8) { sistemaClass = 'warn'; sistemaTexto = '⚠ Sistema bajo presión (ρ > 0.8)'; }
+
+  const contenido = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+      <div style="font-size:0.85rem;font-weight:700">MÉTRICAS DEL SISTEMA SIMULADAS</div>
+      <span style="background:${rho>=1?'#FCEBEB':rho>0.8?'#FFF3CD':'#E1F5EE'};color:${rho>=1?'#A32D2D':rho>0.8?'#854F0B':'#0F6E56'};font-size:0.78rem;font-weight:600;padding:4px 12px;border-radius:10px">${sistemaTexto}</span>
+    </div>
+    <div class="metricas-grid">
+      <div class="metrica-card ${rho>=1?'bad':rho>0.8?'warn':'good'}">
+        <div class="metrica-label">Factor de Utilización (ρ = λ/sμ)</div>
+        <div class="metrica-val ${rho>=1?'bad':'good'}">${(rho*100).toFixed(1)}%</div>
+      </div>
+      <div class="metrica-card">
+        <div class="metrica-label">Clientes Simulados</div>
+        <div class="metrica-val">${clientesAtendidos}</div>
+      </div>
+      <div class="metrica-card ${Wq>5?'bad':Wq>2?'warn':'good'}">
+        <div class="metrica-label">Tiempo Prom. Espera en Cola (Wq)</div>
+        <div class="metrica-val ${Wq>5?'bad':Wq>2?'warn':'good'}">${Wq.toFixed(2)} min</div>
+      </div>
+      <div class="metrica-card">
+        <div class="metrica-label">Tiempo Prom. en Sistema (W)</div>
+        <div class="metrica-val">${W.toFixed(2)} min</div>
+      </div>
+      <div class="metrica-card ${Lq>3?'bad':Lq>1?'warn':'good'}">
+        <div class="metrica-label">Clientes Prom. en Cola (Lq)</div>
+        <div class="metrica-val ${Lq>3?'bad':Lq>1?'warn':''}">${Lq.toFixed(2)}</div>
+      </div>
+      <div class="metrica-card">
+        <div class="metrica-label">% Clientes que Esperaron</div>
+        <div class="metrica-val">${probEspera.toFixed(1)}%</div>
+      </div>
+    </div>
+    <div class="mc-interpretacion">
+      <strong>Interpretación M/M/${s} — Turno de ${T} min:</strong><br>
+      Con λ=${lambda} clientes/min y μ=${mu} atenciones/min por taquero, el sistema opera al <strong>${(rho*100).toFixed(1)}%</strong> de capacidad.
+      ${rho >= 1 ? `⚠ <strong>El sistema está saturado.</strong> La cola crecerá indefinidamente. Se recomienda agregar más taqueros.` :
+        rho > 0.8 ? `El sistema está bajo presión. En hora pico considera activar un taquero adicional.` :
+        `El sistema tiene suficiente capacidad para absorber la demanda sin generar colas críticas.`}
+      Un cliente espera en promedio <strong>${Wq.toFixed(2)} min</strong> en la cola antes de ser atendido.
+    </div>
+    <div style="font-size:0.8rem;font-weight:600;margin-bottom:8px;color:var(--text-muted)">LLEGADAS SIMULADAS (primeros ${Math.min(T,60)} minutos)</div>
+    <div class="chart-container"><canvas id="mc-chart" role="img" aria-label="Gráfica de llegadas simuladas por minuto en la taquería">Llegadas de clientes simuladas por minuto.</canvas></div>
+  `;
+
+  const resultados = document.getElementById('mc-resultados');
+  resultados.innerHTML = `<div class="card">${contenido}</div>`;
+
+  // Renderizar chart
+  setTimeout(() => {
+    const ctx = document.getElementById('mc-chart');
+    if (!ctx) return;
+    if (mcChart) { mcChart.destroy(); }
+    const labels = llegadasPorMinuto.map((_,i) => 'min ' + (i+1));
+    mcChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Llegadas/min',
+          data: llegadasPorMinuto,
+          backgroundColor: '#D85A30',
+          borderRadius: 3,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ctx.parsed.y + ' clientes' } }
+        },
+        scales: {
+          x: { ticks: { maxTicksLimit: 15, font: { size: 11 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 11 } } }
+        }
+      }
+    });
+  }, 100);
+}
+
+// Init
+renderTQM();
+actualizarBadge();
+renderCocina();
+</script>
+</body>
+</html>
