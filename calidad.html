@@ -24,7 +24,6 @@
   }
   body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
-  /* HEADER */
   header { background: var(--cafe-dark); color: white; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .logo-area { display: flex; align-items: center; gap: 12px; }
   .logo-icon { width: 40px; height: 40px; background: var(--naranja); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
@@ -35,23 +34,19 @@
   .status-dot { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 12px; font-size: 0.8rem; }
   .dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; }
 
-  /* TABS */
   nav { background: white; border-bottom: 1px solid var(--gray-mid); padding: 0 2rem; display: flex; gap: 0; }
   .tab { padding: 14px 20px; font-size: 0.88rem; cursor: pointer; border: none; background: none; color: var(--gray-dark); border-bottom: 3px solid transparent; display: flex; align-items: center; gap: 7px; transition: color 0.15s; white-space: nowrap; }
   .tab:hover { color: var(--cafe); }
   .tab.active { color: var(--naranja); border-bottom-color: var(--naranja); font-weight: 600; }
   .tab-badge { background: var(--rojo); color: white; font-size: 0.68rem; font-weight: 700; border-radius: 10px; padding: 1px 6px; min-width: 18px; text-align: center; }
 
-  /* PANELS */
   .panel { display: none; padding: 2rem; max-width: 1400px; margin: 0 auto; }
   .panel.active { display: block; }
 
-  /* CARDS */
   .card { background: white; border-radius: 12px; border: 1px solid var(--gray-mid); padding: 1.5rem; }
   .card-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 0.35rem; }
   .card-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.5rem; }
 
-  /* TOMAR PEDIDO */
   .pedido-layout { display: grid; grid-template-columns: 1fr 420px; gap: 1.5rem; align-items: start; }
   .menu-section-title { font-size: 0.75rem; font-weight: 700; color: var(--naranja); letter-spacing: 0.08em; margin: 1.2rem 0 0.7rem; }
   .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 0.3rem; }
@@ -60,7 +55,6 @@
   .menu-item:active { transform: scale(0.98); }
   .price-badge { background: #FFF3CD; color: #9A6200; font-size: 0.8rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
 
-  /* ORDEN */
   .orden-card { background: white; border-radius: 12px; border: 1px solid var(--gray-mid); padding: 1.5rem; position: sticky; top: 1rem; }
   .orden-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
   .mesa-entrega-btn { font-size: 0.8rem; border: 1px solid var(--gray-mid); border-radius: 6px; padding: 4px 10px; background: none; cursor: pointer; color: var(--gray-dark); }
@@ -81,7 +75,6 @@
   .btn-confirmar:hover { background: var(--cafe); }
   .btn-confirmar:disabled { background: var(--gray-mid); cursor: not-allowed; }
 
-  /* COCINA */
   .cocina-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
   .stat-card { background: white; border: 1px solid var(--gray-mid); border-radius: 10px; padding: 1rem 1.2rem; }
   .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; }
@@ -113,7 +106,22 @@
   .historial-table td { padding: 10px 12px; border-bottom: 1px solid var(--gray-light); }
   .badge-entregado { background: #E1F5EE; color: #0F6E56; font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 10px; }
 
-  /* TQM */
+  /* ALERTA 10 MIN */
+  .alerta-10min {
+    background: #FCEBEB;
+    border: 1px solid var(--rojo);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #A32D2D;
+    margin-bottom: 1rem;
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .alerta-10min.visible { display: flex; }
+
   .tqm-layout { display: grid; grid-template-columns: 400px 1fr; gap: 1.5rem; align-items: start; }
   .falla-form { display: flex; flex-direction: column; gap: 10px; }
   .btn-guardar { background: var(--rojo); color: white; border: none; border-radius: 8px; padding: 11px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
@@ -132,7 +140,6 @@
   .badge-sol { background: #E1F5EE; color: #0F6E56; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
   .badge-pend { background: #FCEBEB; color: #A32D2D; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
 
-  /* MONTE CARLO */
   .mc-layout { display: grid; grid-template-columns: 380px 1fr; gap: 1.5rem; align-items: start; }
   .param-group { margin-bottom: 1.2rem; }
   .param-label { font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; display: block; }
@@ -154,7 +161,6 @@
   .mc-interpretacion { background: #E6F1FB; border-radius: 8px; padding: 12px 14px; font-size: 0.82rem; color: #0C447C; margin-bottom: 1.2rem; line-height: 1.6; }
   .chart-container { position: relative; height: 260px; }
 
-  /* FOOTER */
   footer { background: var(--cafe-dark); color: rgba(255,255,255,0.6); text-align: center; padding: 14px; font-size: 0.72rem; margin-top: 3rem; line-height: 1.7; }
 
   @media (max-width: 900px) {
@@ -180,13 +186,13 @@
 </header>
 
 <nav>
-  <button class="tab active" onclick="cambiarTab('pedido')">+ Tomar Pedido</button>
-  <button class="tab" onclick="cambiarTab('cocina')" id="tab-cocina">⏱ Monitor de Cocina <span class="tab-badge" id="badge-cocina">0</span></button>
-  <button class="tab" onclick="cambiarTab('tqm')">📊 Control de Calidad (TQM)</button>
-  <button class="tab" onclick="cambiarTab('mc')">✦ Simulador Monte Carlo (MAC)</button>
+  <button class="tab active" onclick="cambiarTab('pedido', event)">+ Tomar Pedido</button>
+  <button class="tab" onclick="cambiarTab('cocina', event)" id="tab-cocina">⏱ Monitor de Cocina <span class="tab-badge" id="badge-cocina">0</span></button>
+  <button class="tab" onclick="cambiarTab('tqm', event)">📊 Control de Calidad (TQM)</button>
+  <button class="tab" onclick="cambiarTab('mc', event)">✦ Simulador Monte Carlo (MAC)</button>
 </nav>
 
-<!-- ===================== PANEL: TOMAR PEDIDO ===================== -->
+<!-- PANEL: TOMAR PEDIDO -->
 <div class="panel active" id="panel-pedido">
   <div class="pedido-layout">
     <div class="card">
@@ -262,27 +268,37 @@
   </div>
 </div>
 
-<!-- ===================== PANEL: COCINA ===================== -->
+<!-- PANEL: COCINA -->
 <div class="panel" id="panel-cocina">
+
+  <!-- ALERTA 10 MINUTOS -->
+  <div class="alerta-10min" id="alerta-10min">
+    ⚠️ <span id="alerta-10min-texto">Hay pedidos que superan los 10 minutos de espera. ¡Atención inmediata requerida!</span>
+  </div>
+
   <div class="card" style="margin-bottom:1.5rem">
     <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div>
         <div class="card-title">⏱ Tablero de Producción (Cocina Activa)</div>
-        <div class="card-sub">Muestra los pedidos en espera y en preparación. Mide el tiempo para reducir retrasos.</div>
+        <div class="card-sub">Muestra los pedidos en espera y en preparación. El umbral crítico es de <strong>10 minutos</strong>.</div>
       </div>
       <div style="display:flex;gap:12px">
         <div class="stat-card" style="text-align:center;min-width:100px">
           <div class="stat-label">En Fila</div>
           <div class="stat-value" id="stat-en-fila">0</div>
         </div>
-        <div class="stat-card" style="text-align:center;min-width:160px">
-          <div class="stat-label">Tiempo de Espera Crítico</div>
+        <div class="stat-card" style="text-align:center;min-width:200px">
+          <div class="stat-label">Pedido más antiguo (límite: 10 min)</div>
           <div class="stat-value critico" id="stat-tiempo-critico">—</div>
         </div>
       </div>
     </div>
   </div>
-  <div class="pedidos-grid" id="pedidos-grid"><p style="color:var(--text-muted);font-style:italic;font-size:0.9rem">No hay pedidos activos. Los nuevos pedidos aparecerán aquí.</p></div>
+
+  <div class="pedidos-grid" id="pedidos-grid">
+    <p style="color:var(--text-muted);font-style:italic;font-size:0.9rem">No hay pedidos activos. Los nuevos pedidos aparecerán aquí.</p>
+  </div>
+
   <div class="card">
     <div class="card-title" style="margin-bottom:1rem">📋 Historial de Turno Actual (Últimos Entregados)</div>
     <table class="historial-table">
@@ -296,7 +312,7 @@
   </div>
 </div>
 
-<!-- ===================== PANEL: TQM ===================== -->
+<!-- PANEL: TQM -->
 <div class="panel" id="panel-tqm">
   <div class="card" style="margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center">
     <div>
@@ -342,7 +358,7 @@
   </div>
 </div>
 
-<!-- ===================== PANEL: MONTE CARLO ===================== -->
+<!-- PANEL: MONTE CARLO -->
 <div class="panel" id="panel-mc">
   <div class="card" style="margin-bottom:1.5rem">
     <div class="card-title">✦ Módulo Matemático: Simulación Estocástica de Colas (Monte Carlo)</div>
@@ -396,6 +412,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
 // ========================== ESTADO GLOBAL ==========================
+const LIMITE_MINUTOS = 10;       // ← umbral crítico fijo en 10 minutos
+const LIMITE_SEGUNDOS = LIMITE_MINUTOS * 60;  // 600 segundos
+
 let ordenActual = [];
 let tipoActual = 'Comedor';
 let pedidosQueue = [
@@ -418,15 +437,14 @@ let fallas = [
   {tipo:'Ingrediente agotado', detalle:'Se acabó la masa a la 1:30 PM', hora: new Date(), sol: false},
   {tipo:'Cobro erróneo', detalle:'Se cobró de más por refresco', hora: new Date(), sol: true},
 ];
-let timersInterval = null;
 let mcChart = null;
 
 // ========================== TABS ==========================
-function cambiarTab(tab) {
+function cambiarTab(tab, evt) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('panel-' + tab).classList.add('active');
-  event.currentTarget.classList.add('active');
+  if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
   if (tab === 'tqm') renderTQM();
 }
 
@@ -487,7 +505,6 @@ function confirmarPedido() {
     tiempoPrep: null
   });
 
-  // reset
   ordenActual = [];
   document.getElementById('cliente-nombre').value = '';
   document.getElementById('notas-pedido').value = '';
@@ -508,26 +525,44 @@ function actualizarBadge() {
 function renderCocina() {
   const grid = document.getElementById('pedidos-grid');
   const activos = pedidosQueue.filter(p => p.estado !== 'listo');
+
   if (activos.length === 0) {
     grid.innerHTML = '<p style="color:var(--text-muted);font-style:italic;font-size:0.9rem">No hay pedidos activos. Los nuevos pedidos aparecerán aquí.</p>';
     document.getElementById('stat-tiempo-critico').textContent = '—';
+    document.getElementById('alerta-10min').classList.remove('visible');
     return;
   }
 
-  // tiempo crítico = el más antiguo pendiente
+  // Pedido más antiguo
   const masAntiguo = activos.reduce((a,b) => a.inicio < b.inicio ? a : b);
   const secsAntiguo = Math.floor((Date.now() - masAntiguo.inicio) / 1000);
   const mm = String(Math.floor(secsAntiguo / 60)).padStart(2,'0');
   const ss = String(secsAntiguo % 60).padStart(2,'0');
+
   const tiempoEl = document.getElementById('stat-tiempo-critico');
-  tiempoEl.textContent = mm + ':' + ss + ' min';
+  tiempoEl.textContent = mm + ':' + ss;
   tiempoEl.className = 'stat-value critico';
+
+  // Alerta banner si algún pedido supera LIMITE_SEGUNDOS (10 min)
+  const criticos = activos.filter(p => Math.floor((Date.now() - p.inicio) / 1000) >= LIMITE_SEGUNDOS);
+  const alertaEl = document.getElementById('alerta-10min');
+  if (criticos.length > 0) {
+    alertaEl.classList.add('visible');
+    const ids = criticos.map(p => '#' + p.id).join(', ');
+    document.getElementById('alerta-10min-texto').textContent =
+      `⚠ ${criticos.length} pedido(s) superaron los ${LIMITE_MINUTOS} minutos: ${ids}. ¡Atención inmediata requerida!`;
+  } else {
+    alertaEl.classList.remove('visible');
+  }
 
   grid.innerHTML = activos.map(p => {
     const secs = Math.floor((Date.now() - p.inicio) / 1000);
     const m = String(Math.floor(secs / 60)).padStart(2,'0');
     const s = String(secs % 60).padStart(2,'0');
-    const urgente = secs > 600;
+
+    // ← urgente = supera el límite de 10 min
+    const urgente = secs >= LIMITE_SEGUNDOS;
+
     const tagClass = p.tipo === 'Comedor' ? 'tag-comedor' : p.tipo === 'Llevar' ? 'tag-llevar' : 'tag-domicilio';
     const mesaText = p.mesa ? `<span class="tag" style="background:#F5F5F0;color:#5F5E5A">${p.mesa}</span>` : '';
 
@@ -535,6 +570,9 @@ function renderCocina() {
       `<div class="item-row"><span class="item-qty">${i.qty}x</span><span>${i.nombre}</span></div>`
     ).join('');
     const notaHtml = p.notas ? `<div class="nota-box">Nota: <span style="color:var(--cafe)">${p.notas}</span></div>` : '';
+
+    // Borde rojo si es urgente
+    const cardStyle = urgente ? 'border-color: var(--rojo) !important;' : '';
 
     let btnsHtml = '';
     if (p.estado === 'pendiente') {
@@ -544,14 +582,17 @@ function renderCocina() {
                   <button class="btn-listo" onclick="cambiarEstado(${p.id},'listo')">✓ Marcar Listo</button>`;
     }
 
-    return `<div class="pedido-card ${p.estado === 'en-prep' ? 'en-prep' : ''}">
+    return `<div class="pedido-card ${p.estado === 'en-prep' ? 'en-prep' : ''}" style="${cardStyle}">
       <div class="pedido-header">
         <div>
           <span class="pedido-id">#${p.id}</span>
           <span class="tag ${tagClass}">${p.tipo}</span> ${mesaText}
           <div class="pedido-cliente">${p.nombre}</div>
         </div>
-        <div class="timer ${urgente ? 'urgente' : ''}">⏱ ${m}:${ss}</div>
+        <div>
+          <div class="timer ${urgente ? 'urgente' : ''}">⏱ ${m}:${s}</div>
+          ${urgente ? `<div style="font-size:0.68rem;color:var(--rojo);font-weight:700;text-align:right;margin-top:2px">¡+${LIMITE_MINUTOS} min!</div>` : ''}
+        </div>
       </div>
       <div class="pedido-items">${itemsHtml}</div>
       ${notaHtml}
@@ -567,7 +608,6 @@ function cambiarEstado(id, estado) {
     const mins = ((Date.now() - p.inicio) / 60000).toFixed(1);
     p.tiempoPrep = mins;
     p.estado = 'listo';
-    // agregar a historial
     const tbody = document.getElementById('historial-body');
     const row = document.createElement('tr');
     row.innerHTML = `<td>#${p.id}</td><td>${p.nombre}</td><td>${p.tipo}${p.mesa ? ' • ' + p.mesa : ''}</td><td>${mins} min</td><td>$${p.total}</td><td><span class="badge-entregado">Entregado ✓</span></td>`;
@@ -579,7 +619,7 @@ function cambiarEstado(id, estado) {
   renderCocina();
 }
 
-// Timer loop para la cocina
+// Timer loop — refresca cocina cada segundo
 setInterval(() => {
   if (pedidosQueue.filter(p => p.estado !== 'listo').length > 0) {
     renderCocina();
@@ -589,13 +629,11 @@ setInterval(() => {
 
 // ========================== TQM ==========================
 function renderTQM() {
-  // Contar por tipo
   const conteo = {};
   fallas.forEach(f => { conteo[f.tipo] = (conteo[f.tipo] || 0) + 1; });
   const total = fallas.length;
   const sorted = Object.entries(conteo).sort((a,b) => b[1]-a[1]);
 
-  // Pareto bars
   let acumulado = 0;
   const colors = ['#D85A30','#EF9F27','#BA7517','#888780','#5F5E5A'];
   const barsHtml = sorted.map(([tipo, cnt], i) => {
@@ -611,7 +649,6 @@ function renderTQM() {
   }).join('');
   document.getElementById('pareto-bars').innerHTML = barsHtml;
 
-  // Análisis 80/20
   let acum2 = 0;
   const prioritarias = [];
   for (const [tipo, cnt] of sorted) {
@@ -619,13 +656,11 @@ function renderTQM() {
     prioritarias.push(tipo);
     if (acum2 >= 78) break;
   }
-  const porcentaje = (acum2).toFixed(0);
   document.getElementById('analisis-box').innerHTML =
     `<strong>Análisis Operativo 80/20 (FES Acatlán MAC):</strong><br>
-    Las fallas prioritarias que constituyen el ${porcentaje}% de la insatisfacción en la Taquería Don Memo son: <strong>${prioritarias.join(' y ')}</strong>. 
+    Las fallas prioritarias que constituyen el ${acum2.toFixed(0)}% de la insatisfacción en la Taquería Don Memo son: <strong>${prioritarias.join(' y ')}</strong>. 
     La toma de pedidos digitalizada que están usando reduce drásticamente el error de transcripción.`;
 
-  // NC List
   document.getElementById('nc-list').innerHTML = fallas.slice().reverse().map(f =>
     `<div class="nc-item">
       <div class="nc-header">
@@ -660,17 +695,13 @@ function ejecutarSimulacion() {
 
   const rho = lambda / (s * mu);
 
-  // Simulación de eventos
   let t = 0, clientesAtendidos = 0, clientesEsperaron = 0;
-  let servidores = new Array(s).fill(0); // tiempo libre de cada servidor
+  let servidores = new Array(s).fill(0);
   let tiemposEspera = [];
   let tiemposServicio = [];
   let llegadasPorMinuto = new Array(Math.min(T, 60)).fill(0);
-  let queueSizes = [];
 
-  // Simular llegadas con Poisson
   while (t < T) {
-    // tiempo al próximo cliente (exponencial con tasa lambda)
     const dt = -Math.log(Math.random()) / lambda;
     t += dt;
     if (t >= T) break;
@@ -678,22 +709,17 @@ function ejecutarSimulacion() {
     const minBucket = Math.floor(t);
     if (minBucket < llegadasPorMinuto.length) llegadasPorMinuto[minBucket]++;
 
-    // encontrar servidor libre más próximo
     const minServidor = Math.min(...servidores);
     const espera = Math.max(0, minServidor - t);
     if (espera > 0) clientesEsperaron++;
     tiemposEspera.push(espera);
 
-    // tiempo de servicio exponencial
     const tServ = -Math.log(Math.random()) / mu;
     tiemposServicio.push(tServ);
 
     const idxMinServidor = servidores.indexOf(minServidor);
     servidores[idxMinServidor] = Math.max(t, minServidor) + tServ;
     clientesAtendidos++;
-
-    const enCola = servidores.filter(st => st > t).length;
-    queueSizes.push(enCola);
   }
 
   const Wq = tiemposEspera.length > 0 ? tiemposEspera.reduce((a,b)=>a+b,0)/tiemposEspera.length : 0;
@@ -702,7 +728,6 @@ function ejecutarSimulacion() {
   const L = lambda * W;
   const probEspera = clientesEsperaron / Math.max(clientesAtendidos, 1) * 100;
 
-  // Calificación del sistema
   let sistemaClass = 'good', sistemaTexto = '✓ Sistema estable';
   if (rho >= 1) { sistemaClass = 'bad'; sistemaTexto = '✗ Sistema saturado (ρ ≥ 1)'; }
   else if (rho > 0.8) { sistemaClass = 'warn'; sistemaTexto = '⚠ Sistema bajo presión (ρ > 0.8)'; }
@@ -747,13 +772,11 @@ function ejecutarSimulacion() {
       Un cliente espera en promedio <strong>${Wq.toFixed(2)} min</strong> en la cola antes de ser atendido.
     </div>
     <div style="font-size:0.8rem;font-weight:600;margin-bottom:8px;color:var(--text-muted)">LLEGADAS SIMULADAS (primeros ${Math.min(T,60)} minutos)</div>
-    <div class="chart-container"><canvas id="mc-chart" role="img" aria-label="Gráfica de llegadas simuladas por minuto en la taquería">Llegadas de clientes simuladas por minuto.</canvas></div>
+    <div class="chart-container"><canvas id="mc-chart" role="img" aria-label="Gráfica de llegadas simuladas por minuto">Llegadas de clientes simuladas por minuto.</canvas></div>
   `;
 
-  const resultados = document.getElementById('mc-resultados');
-  resultados.innerHTML = `<div class="card">${contenido}</div>`;
+  document.getElementById('mc-resultados').innerHTML = `<div class="card">${contenido}</div>`;
 
-  // Renderizar chart
   setTimeout(() => {
     const ctx = document.getElementById('mc-chart');
     if (!ctx) return;
